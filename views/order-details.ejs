@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Details | ShopEase</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        .payment-card {
+            margin-top: 22px;
+        }
+
+        .payment-method {
+            background: #f0f5fc;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 12px;
+        }
+
+        .payment-method p {
+            margin: 8px 0;
+            color: #718096;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .payment-method strong {
+            color: #244f87;
+        }
+
+        .payment-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: #fff3cd;
+            color: #856404 !important;
+        }
+
+        .payment-status.paid {
+            background: #e0f5e9;
+            color: #21864b !important;
+        }
+
+        .payment-status.failed {
+            background: #ffe5e5;
+            color: #c62828 !important;
+        }
+    </style>
+</head>
+
+<body class="orders-page">
+
+<script src="/js/script.js"></script>
+
+<%
+    const currentStatus = order.status || 'Placed';
+    const stages = ['Placed', 'Shipped', 'Delivered'];
+    let currentStage = stages.indexOf(currentStatus);
+
+    const paymentMethod = order.paymentMethod || 'COD';
+    const paymentStatus = order.paymentStatus || 'Pending';
+%>
+
+<header class="orders-header">
+    <h1>✦ ShopEase</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/orders/my-orders">My Orders</a>
+    </nav>
+</header>
+
+<main class="details-container">
+
+    <div class="details-top">
+        <div>
+            <h1>Order Overview ✨</h1>
+            <p>Your shopping journey, all in one place.</p>
+        </div>
+
+        <a href="/orders/my-orders" class="back-btn">
+            ← Back to Orders
+        </a>
+    </div>
+
+    <!-- ORDER INFORMATION -->
+    <div class="details-card">
+        <h2>📦 Order Information</h2>
+
+        <div class="info-row">
+            <span>Order ID</span>
+            <strong><%= order._id %></strong>
+        </div>
+
+        <div class="info-row">
+            <span>Order Date</span>
+            <strong>
+                <%= order.orderDate
+                    ? order.orderDate.toLocaleDateString()
+                    : 'N/A' %>
+            </strong>
+        </div>
+
+        <div class="info-row">
+            <span>Order Status</span>
+            <strong class="status-badge"><%= currentStatus %></strong>
+        </div>
+
+        <div class="info-row">
+            <span>Expected Delivery</span>
+            <strong>
+                <%= order.expectedDelivery
+                    ? order.expectedDelivery.toLocaleDateString()
+                    : 'Not Available' %>
+            </strong>
+        </div>
+    </div>
+
+    <!-- CUSTOMER AND ORDER SUMMARY -->
+    <div class="details-grid">
+
+        <!-- CUSTOMER DETAILS -->
+        <div class="details-card">
+            <h2>👤 Customer Information</h2>
+
+            <div class="info-row">
+                <span>Full Name</span>
+                <strong><%= order.customerName || 'N/A' %></strong>
+            </div>
+
+            <div class="info-row">
+                <span>Email</span>
+                <strong><%= order.email || 'N/A' %></strong>
+            </div>
+
+            <div class="info-row">
+                <span>Phone</span>
+                <strong><%= order.phone || 'N/A' %></strong>
+            </div>
+
+            <div class="info-row">
+                <span>Address</span>
+                <strong><%= order.address || 'N/A' %></strong>
+            </div>
+
+            <div class="info-row">
+                <span>City</span>
+                <strong><%= order.city || 'N/A' %></strong>
+            </div>
+
+            <div class="info-row">
+                <span>State</span>
+                <strong><%= order.state || 'N/A' %></strong>
+            </div>
+
+            <div class="info-row">
+                <span>PIN Code</span>
+                <strong><%= order.pincode || 'N/A' %></strong>
+            </div>
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <div class="details-card">
+            <h2>🛍️ Order Summary</h2>
+
+            <% (order.products || []).forEach(item => { %>
+
+                <div class="product-item">
+
+                    <% if (item.image) { %>
+                        <img src="<%= item.image %>" alt="<%= item.name %>">
+                    <% } else { %>
+                        <div class="tracking-icon">🛍️</div>
+                    <% } %>
+
+                    <div class="product-info">
+                        <h3><%= item.name %></h3>
+                        <p>Price: ₹<%= item.price %></p>
+                        <p>Quantity: <%= item.quantity %></p>
+                    </div>
+
+                    <div class="product-price">
+                        ₹<%= item.price * item.quantity %>
+                    </div>
+
+                </div>
+
+            <% }); %>
+
+            <div class="total-box">
+                <span>Total Amount</span>
+                <strong>₹<%= order.totalAmount %></strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PAYMENT INFORMATION -->
+    <div class="details-card payment-card">
+        <h2>💳 Payment Information</h2>
+
+        <div class="payment-method">
+
+            <p>
+                <span>Payment Method</span>
+                <strong>
+                    <%= paymentMethod === 'UPI' ? 'UPI' : 'Cash on Delivery' %>
+                </strong>
+            </p>
+
+            <p>
+                <span>Payment Status</span>
+                <strong class="payment-status <%= paymentStatus.toLowerCase() %>">
+                    <%= paymentStatus %>
+                </strong>
+            </p>
+
+        </div>
+    </div>
+
+    <!-- TRACKING -->
+    <div class="details-card tracking-card">
+        <h2>🚚 Track Your Order</h2>
+
+        <% if (currentStatus === 'Cancelled') { %>
+
+            <div class="delivery-note">
+                <strong>Order Cancelled</strong>
+                <p>This order has been cancelled.</p>
+            </div>
+
+        <% } else { %>
+
+            <div class="tracking-steps">
+
+                <% stages.forEach((stage, index) => { %>
+
+                    <div class="tracking-step <%= index <= currentStage ? 'completed' : '' %>">
+
+                        <div class="tracking-icon">
+                            <%= index === 0 ? '✓' : index === 1 ? '🚚' : '📦' %>
+                        </div>
+
+                        <p><%= stage %></p>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+            <div class="delivery-note">
+                <strong>✨ Delivery Update</strong>
+                <p>
+                    <% if (currentStatus === 'Delivered') { %>
+                        Great! Your order has been delivered.
+                    <% } else if (currentStatus === 'Shipped') { %>
+                        Your order is on its way!
+                    <% } else { %>
+                        Your order has been successfully placed.
+                    <% } %>
+                </p>
+            </div>
+
+        <% } %>
+
+    </div>
+
+</main>
+
+<footer class="orders-footer">
+    © 2026 ShopEase | Designed for a Better Shopping Experience 💜
+</footer>
+
+</body>
+</html>

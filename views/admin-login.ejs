@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login - ShopEase</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<script src="/js/script.js"></script>
+
+<body class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">🛡️</div>
+
+        <h1>Admin Portal</h1>
+        <p>Welcome to ShopEase Administration</p>
+
+        <div style="background:#edf4ff; color:#1765d1; padding:10px; border-radius:10px; margin-bottom:20px; font-size:13px; font-weight:600;">
+            🔐 Secure Administrator Access
+        </div>
+
+        <form action="/admin/login" method="POST">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="✉️ Admin Email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="🔒 Admin Password"
+                required
+            >
+
+            <button type="submit">
+                Secure Login →
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            <a href="/">← Back to ShopEase</a>
+        </div>
+
+        <div style="margin-top:25px; color:#94a3b8; font-size:12px;">
+            ShopEase Admin Panel © 2026
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details - ShopEase</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body class="product-detail-page">
+<script src="/js/script.js"></script>
+<header class="detail-header">
+    <a href="/" class="detail-logo">🛍️ Shop<span>Ease</span></a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/cart">Cart 🛒</a>
+        <a href="/auth/login">Login</a>
+        <a href="/orders/my-orders">My Orders</a>
+    </nav>
+</header>
+
+<main class="detail-container">
+
+    <div class="breadcrumb">
+        <a href="/">Home</a> / 
+        <span>Product Details</span>
+    </div>
+
+    <div class="product-detail-card">
+
+        <div class="detail-image-box">
+            <span class="detail-image-badge">✨ Quality Product</span>
+
+            <img src="<%= product.image %>"
+                 alt="<%= product.name %>">
+        </div>
+
+        <div class="detail-info">
+
+            <span class="detail-category">
+                <%= product.category || 'General' %>
+            </span>
+
+            <h1><%= product.name %></h1>
+
+            <div class="detail-rating">
+                ⭐⭐⭐⭐⭐
+                <span>Great Choice</span>
+            </div>
+
+            <h2 class="detail-price">
+                ₹<%= product.price %>
+            </h2>
+
+            <div class="detail-divider"></div>
+
+            <h3>Product Description</h3>
+
+            <p class="detail-description">
+                <%= product.description || 'Discover this amazing product at ShopEase.' %>
+            </p>
+
+            <div class="detail-stock">
+                <% if (product.stock > 0) { %>
+                    <span class="stock-dot"></span>
+                    <span>In Stock - <%= product.stock %> Available</span>
+                <% } else { %>
+                    <span class="out-stock">Out of Stock</span>
+                <% } %>
+            </div>
+
+            <% if (product.stock > 0) { %>
+                <form action="/cart/add/<%= product._id %>"
+                      method="POST">
+
+                    <button type="submit" class="detail-cart-btn">
+                        🛒 Add to Cart
+                    </button>
+
+                </form>
+            <% } %>
+
+            <a href="/" class="detail-back-btn">
+                ← Continue Shopping
+            </a>
+
+            <div class="detail-benefits">
+                <div>🚚 <span>Easy Shopping</span></div>
+                <div>🔒 <span>Secure Checkout</span></div>
+                <div>⭐ <span>Quality Products</span></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="detail-footer">
+    <h2>🛍️ ShopEase</h2>
+    <p>Smart Shopping. Better Choices. Happy Customers.</p>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

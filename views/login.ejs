@@ -1,0 +1,50 @@
+ 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - ShopEase</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head><script src="/js/script.js"></script>
+<body class="auth-page">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">🛍️</div>
+
+        <h1>Welcome Back!</h1>
+        <p>Login to continue your ShopEase journey.</p>
+
+        <form action="/auth/login" method="POST">
+
+            <input
+                type="email"
+                name="email"
+                placeholder="✉️ Enter Your Email"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="🔒 Enter Password"
+                required
+            >
+
+            <button type="submit">Login to Account →</button>
+
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="/auth/register">Create Account</a>
+        </div>
+
+        <div class="auth-footer">
+            <a href="/">← Back to Home</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

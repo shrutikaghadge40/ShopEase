@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart - ShopEase</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<script src="/js/script.js"></script>
+<body class="cart-page">
+
+<header class="cart-header">
+    <a href="/" class="cart-logo">🛍️ Shop<span>Ease</span></a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/cart" class="active">Cart</a>
+        <a href="/auth/login">Login</a>
+        <a href="/orders/my-orders">My Orders</a>
+    </nav>
+</header>
+
+<main class="cart-container">
+
+    <div class="cart-title">
+        <span>YOUR SHOPPING BAG</span>
+        <h1>My Shopping Cart 🛒</h1>
+        <p>Review your items and get ready to shop!</p>
+    </div>
+
+    <% if (!cart || cart.length === 0) { %>
+
+        <div class="empty-cart">
+            <div class="empty-cart-icon">🛍️</div>
+            <h2>Your Cart is Empty!</h2>
+            <p>Looks like you haven't added anything to your cart yet.</p>
+            <a href="/" class="continue-btn">Start Shopping →</a>
+        </div>
+
+    <% } else { %>
+
+        <% let total = 0; %>
+
+        <div class="cart-layout">
+
+            <div class="cart-items-section">
+
+                <div class="cart-items-heading">
+                    <h2>Cart Items</h2>
+                    <span><%= cart.length %> Items</span>
+                </div>
+
+                <% cart.forEach(item => { %>
+
+                    <% let subtotal = item.price * item.quantity; %>
+                    <% total += subtotal; %>
+
+                    <div class="cart-product-card">
+
+                        <div class="cart-product-image">
+                            <img src="<%= item.image %>"
+                                 alt="<%= item.name %>">
+                        </div>
+
+                        <div class="cart-product-details">
+
+                            <span class="cart-category">
+                                <%= item.category || 'General' %>
+                            </span>
+
+                            <h3><%= item.name %></h3>
+
+                            <p class="cart-unit-price">
+                                Price: ₹<%= item.price %>
+                            </p>
+
+                            <div class="cart-actions">
+
+                                <form action="/cart/update/<%= item.productId %>"
+                                      method="POST"
+                                      class="quantity-form">
+
+                                    <label>Quantity:</label>
+
+                                    <input type="number"
+                                           name="quantity"
+                                           value="<%= item.quantity %>"
+                                           min="1"
+                                           required>
+
+                                    <button type="submit">Update</button>
+                                </form>
+
+                                <form action="/cart/remove/<%= item.productId %>"
+                                      method="POST">
+
+                                    <button type="submit"
+                                            class="remove-btn">
+                                        🗑 Remove
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        <div class="cart-subtotal">
+                            <span>Subtotal</span>
+                            <h3>₹<%= subtotal %></h3>
+                        </div>
+
+                    </div>
+
+                <% }); %>
+
+                <a href="/" class="back-shopping">
+                    ← Continue Shopping
+                </a>
+
+            </div>
+
+            <aside class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Items</span>
+                    <span><%= cart.length %></span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>₹<%= total %></span>
+                </div>
+
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span class="free-delivery">FREE</span>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-total">
+                    <span>Total Amount</span>
+                    <strong>₹<%= total %></strong>
+                </div>
+
+                <a href="/orders/checkout"
+                   class="checkout-btn">
+                    Proceed to Checkout →
+                </a>
+
+                <p class="secure-note">🔒 Secure Checkout</p>
+
+            </aside>
+
+        </div>
+
+    <% } %>
+
+</main>
+
+<footer class="cart-footer">
+    <h3>🛍️ ShopEase</h3>
+    <p>Smart Shopping. Better Choices. Happy Customers.</p>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

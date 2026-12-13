@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - ShopEase</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        .payment-options {
+            display: grid;
+            gap: 12px;
+            margin: 15px 0 22px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border: 1px solid #dce4f0;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #f8faff;
+            transition: 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #244f87;
+            background: #eef4ff;
+        }
+
+        .payment-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: #244f87;
+        }
+
+        .payment-option strong {
+            display: block;
+            color: #172b4d;
+            margin-bottom: 5px;
+        }
+
+        .payment-option small {
+            color: #718096;
+        }
+
+        .payment-note {
+            background: #edf4ff;
+            padding: 13px;
+            border-radius: 8px;
+            color: #244f87;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .payment-heading {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body class="orders-page">
+
+<script src="/js/script.js"></script>
+
+<header class="orders-header">
+    <h1>🛍️ ShopEase</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/cart">Cart</a>
+    </nav>
+</header>
+
+<div class="checkout-container">
+
+    <div class="checkout-heading">
+        <h1>Secure Checkout</h1>
+        <p>Complete your delivery details and place your order.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <!-- DELIVERY ADDRESS -->
+        <div class="checkout-form-card">
+
+            <h2>📍 Delivery Address</h2>
+            <p class="checkout-subtitle">
+                Where should we deliver your order?
+            </p>
+
+            <form action="/orders/place-order" method="POST">
+
+                <label>Full Name</label>
+                <input type="text" name="customerName"
+                       placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label>Mobile Number</label>
+                <input type="tel" name="phone"
+                       placeholder="Enter 10 digit mobile number"
+                       pattern="[0-9]{10}" maxlength="10" required>
+
+                <label>House No. / Street Address</label>
+                <textarea name="address"
+                          placeholder="Enter your complete address"
+                          rows="3" required></textarea>
+
+                <div class="checkout-two-columns">
+
+                    <div>
+                        <label>City</label>
+                        <input type="text" name="city"
+                               placeholder="City" required>
+                    </div>
+
+                    <div>
+                        <label>State</label>
+                        <input type="text" name="state"
+                               placeholder="State" required>
+                    </div>
+
+                </div>
+
+                <label>PIN Code</label>
+                <input type="text" name="pincode"
+                       placeholder="Enter 6 digit PIN code"
+                       pattern="[0-9]{6}" maxlength="6" required>
+
+                <!-- PAYMENT METHOD -->
+                <h2 class="payment-heading">💳 Payment Method</h2>
+                <p class="checkout-subtitle">
+                    Select your preferred payment method.
+                </p>
+
+                <div class="payment-options">
+
+                    <label class="payment-option">
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="COD"
+                               checked
+                               required>
+
+                        <div>
+                            <strong>💵 Cash on Delivery</strong>
+                            <small>Pay when your order arrives.</small>
+                        </div>
+                    </label>
+
+                    <label class="payment-option">
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="UPI"
+                               required>
+
+                        <div>
+                            <strong>📱 UPI Payment</strong>
+                            <small>Demo option – online payment is not enabled yet.</small>
+                        </div>
+                    </label>
+
+                </div>
+
+                <div class="payment-note">
+                    🔒 This is a demo checkout. No actual payment will be collected.
+                </div>
+
+                <button type="submit" class="place-order-btn">
+                    Confirm & Place Order →
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- ORDER SUMMARY -->
+        <div class="checkout-summary">
+
+            <h2>🛒 Order Summary</h2>
+
+            <% let total = 0; %>
+
+            <% cart.forEach(item => { %>
+
+                <div class="checkout-product">
+
+                    <div>
+                        <h4><%= item.name %></h4>
+                        <p>Quantity: <%= item.quantity %></p>
+                        <p>Price: ₹<%= item.price %></p>
+                    </div>
+
+                    <strong>
+                        ₹<%= item.price * item.quantity %>
+                    </strong>
+
+                </div>
+
+                <% total += item.price * item.quantity; %>
+
+            <% }); %>
+
+            <div class="checkout-total">
+                <span>Total Amount</span>
+                <strong>₹<%= total %></strong>
+            </div>
+
+            <div class="delivery-info">
+                🚚 <strong>Estimated Delivery</strong>
+                <p>Within approximately 5 days after placing your order.</p>
+            </div>
+
+            <div class="secure-info">
+                🔒 Your delivery details will be saved with your order.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="orders-footer">
+    © 2026 ShopEase. Happy Shopping!
+</footer>
+
+</body>
+</html>

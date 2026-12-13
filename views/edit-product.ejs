@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Product | ShopEase Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/script.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #172b4d;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: linear-gradient(180deg, #142b4d, #244b80);
+            color: white;
+            padding: 30px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin: 0 0 40px;
+            font-size: 25px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #e5edfa;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin: 10px 0;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: white;
+            color: #173b68;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .topbar p {
+            color: #718096;
+            margin-top: 8px;
+        }
+
+        .form-card {
+            max-width: 850px;
+            background: white;
+            padding: 32px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px rgba(25, 50, 90, 0.08);
+            border: 1px solid #e8edf5;
+        }
+
+        .form-heading {
+            border-bottom: 1px solid #e8edf5;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .form-heading h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .form-heading p {
+            color: #718096;
+            margin-bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 9px;
+            color: #244b80;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce4f0;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            background: #fbfcff;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #315b96;
+            box-shadow: 0 0 0 3px rgba(49, 91, 150, 0.10);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .product-preview {
+            background: #f7f9fd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 22px;
+            text-align: center;
+        }
+
+        .product-preview img {
+            width: 150px;
+            height: 130px;
+            object-fit: contain;
+        }
+
+        .product-preview p {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        .update-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #142b4d, #315b96);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .update-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #315b96;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 700px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <h2>🛍️ ShopEase</h2>
+
+        <a href="/admin/dashboard">📊 Dashboard</a>
+        <a href="/admin/add-product">➕ Add Product</a>
+        <a href="/admin/orders">📦 Manage Orders</a>
+        <a href="/">🏠 Visit Store</a>
+        <a href="/admin/logout">🚪 Logout</a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <h1>Edit Product</h1>
+            <p>Update your existing product information.</p>
+        </div>
+
+        <div class="form-card">
+
+            <div class="form-heading">
+                <h2>✏️ Update Product Information</h2>
+                <p>Make changes to the product details below.</p>
+            </div>
+
+            <% if (product.image) { %>
+                <div class="product-preview">
+                    <img src="<%= product.image %>" alt="<%= product.name %>">
+                    <p>Current Product Image</p>
+                </div>
+            <% } %>
+
+            <form action="/admin/edit-product/<%= product._id %>"
+                  method="POST">
+
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" name="name"
+                           value="<%= product.name %>"
+                           placeholder="Enter product name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description"
+                              rows="4"
+                              placeholder="Enter product description"><%= product.description || '' %></textarea>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" name="price"
+                               value="<%= product.price %>"
+                               min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Stock Quantity</label>
+                        <input type="number" name="stock"
+                               value="<%= product.stock ?? 10 %>"
+                               min="0">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>Product Image URL</label>
+                    <input type="text" name="image"
+                           value="<%= product.image || '' %>"
+                           placeholder="Paste image URL here">
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" name="category"
+                           value="<%= product.category || '' %>"
+                           placeholder="Example: Electronics">
+                </div>
+
+                <button type="submit" class="update-btn">
+                    ✓ Update Product
+                </button>
+
+                <a href="/admin/dashboard" class="back-link">
+                    ← Back to Dashboard
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

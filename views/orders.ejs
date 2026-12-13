@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Orders | ShopEase</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #172b4d;
+        }
+
+        .orders-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: linear-gradient(180deg, #142b4d, #244b80);
+            color: white;
+            padding: 30px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin: 0 0 40px;
+            font-size: 25px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #e5edfa;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin: 10px 0;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: white;
+            color: #173b68;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .topbar p {
+            color: #718096;
+            margin-top: 8px;
+        }
+
+        .shop-btn {
+            background: #244f87;
+            color: white;
+            text-decoration: none;
+            padding: 13px 19px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .shop-btn:hover {
+            background: #142b4d;
+        }
+
+        .order-count {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(25, 50, 90, 0.06);
+        }
+
+        .order-count p {
+            color: #718096;
+            margin: 0 0 8px;
+        }
+
+        .order-count h2 {
+            margin: 0;
+            font-size: 27px;
+            color: #244f87;
+        }
+
+        .orders-list {
+            display: grid;
+            gap: 22px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 14px;
+            padding: 23px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 4px 15px rgba(25, 50, 90, 0.06);
+        }
+
+        .order-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #e8edf5;
+            padding-bottom: 17px;
+        }
+
+        .order-number {
+            color: #718096;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .order-card-header h3 {
+            margin: 7px 0 0;
+        }
+
+        .order-status {
+            background: #e6f0ff;
+            color: #244f87;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .order-status.cancelled {
+            background: #ffe5e5;
+            color: #c62828;
+        }
+
+        .order-status.delivered {
+            background: #e0f5e9;
+            color: #21864b;
+        }
+
+        .order-date {
+            color: #718096;
+            margin: 17px 0;
+            font-size: 14px;
+        }
+
+        .order-products {
+            display: grid;
+            gap: 14px;
+        }
+
+        .order-product {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            background: #f7f9fd;
+            padding: 13px;
+            border-radius: 10px;
+        }
+
+        .order-product-image {
+            width: 85px;
+            height: 85px;
+            background: white;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .order-product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .order-product-info {
+            flex: 1;
+        }
+
+        .order-product-info h4 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .order-product-info p {
+            margin: 5px 0;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .order-item-total {
+            font-weight: bold;
+            color: #244f87;
+            white-space: nowrap;
+        }
+
+        .order-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-top: 1px solid #e8edf5;
+            margin-top: 18px;
+            padding-top: 18px;
+        }
+
+        .order-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .details-btn,
+        .cancel-btn {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .details-btn {
+            background: #244f87;
+        }
+
+        .details-btn:hover {
+            background: #142b4d;
+        }
+
+        .cancel-btn {
+            background: #dc3545;
+        }
+
+        .cancel-btn:hover {
+            background: #b02a37;
+        }
+
+        .total-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .total-info strong {
+            font-size: 22px;
+            color: #172b4d;
+        }
+
+        .empty-orders {
+            background: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(25, 50, 90, 0.06);
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .empty-orders p {
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        @media(max-width: 700px) {
+            .orders-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .order-product {
+                flex-wrap: wrap;
+            }
+
+            .order-item-total {
+                margin-left: auto;
+            }
+
+            .payment-info {
+    background: #f0f5fc;
+    padding: 13px 17px;
+    border-radius: 9px;
+    margin-bottom: 17px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.payment-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #718096;
+}
+
+.payment-info strong {
+    color: #244f87;
+}
+        }
+    </style>
+</head>
+
+<body>
+
+<script src="/js/script.js"></script>
+
+<div class="orders-layout">
+
+    <aside class="sidebar">
+        <h2>🛍️ ShopEase</h2>
+
+        <a href="/">🏠 Home</a>
+        <a href="/cart">🛒 My Cart</a>
+        <a href="/orders/my-orders" class="active">📦 My Orders</a>
+        <a href="/auth/logout">🚪 Logout</a>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h1>My Orders</h1>
+                <p>Track and manage all your purchases.</p>
+            </div>
+
+            <a href="/" class="shop-btn">
+                + Continue Shopping
+            </a>
+        </div>
+
+        <div class="order-count">
+            <p>Total Orders Placed</p>
+            <h2><%= orders.length %></h2>
+        </div>
+
+        <% if (orders.length === 0) { %>
+
+            <div class="empty-orders">
+                <div class="empty-icon">📦</div>
+                <h2>No Orders Yet!</h2>
+
+                <p>
+                    Your order history will appear here
+                    once you make a purchase.
+                </p>
+
+                <a href="/" class="shop-btn">
+                    Explore Products
+                </a>
+            </div>
+
+        <% } else { %>
+
+            <div class="orders-list">
+
+                <% orders.forEach((order, index) => { %>
+
+                    <div class="order-card">
+
+                        <div class="order-card-header">
+
+                            <div>
+                                <span class="order-number">
+                                    ORDER #<%= index + 1 %>
+                                </span>
+
+                                <h3>Order Details</h3>
+                            </div>
+
+                            <span class="order-status <%= (order.status || '').toLowerCase() %>">
+                                <%= order.status || 'Placed' %>
+                            </span>
+
+                        </div>
+
+                        <div class="order-date">
+                            📅 Ordered on:
+                            <%= order.createdAt
+                                ? order.createdAt.toLocaleDateString()
+                                : order.orderDate.toLocaleDateString() %>
+                        </div>
+<div class="payment-info">
+    <p>
+        💳 Payment Method:
+        <strong>
+            <%= order.paymentMethod === 'UPI' ? 'UPI' : 'Cash on Delivery' %>
+        </strong>
+    </p>
+
+    <p>
+        📌 Payment Status:
+        <strong>
+            <%= order.paymentStatus || 'Pending' %>
+        </strong>
+    </p>
+</div>
+                        <div class="order-products">
+
+                            <% (order.products || []).forEach(item => { %>
+
+                                <div class="order-product">
+
+                                    <div class="order-product-image">
+
+                                        <% if (item.image) { %>
+                                            <img src="<%= item.image %>"
+                                                 alt="<%= item.name %>">
+                                        <% } else { %>
+                                            <span>🛍️</span>
+                                        <% } %>
+
+                                    </div>
+
+                                    <div class="order-product-info">
+                                        <h4><%= item.name %></h4>
+                                        <p>Price: ₹<%= item.price %></p>
+                                        <p>Quantity: <%= item.quantity %></p>
+                                    </div>
+
+                                    <div class="order-item-total">
+                                        ₹<%= item.price * item.quantity %>
+                                    </div>
+
+                                </div>
+
+                            <% }); %>
+
+                        </div>
+
+                        <div class="order-card-footer">
+
+                            <div class="order-actions">
+
+                                <a href="/orders/details/<%= order._id %>"
+                                   class="details-btn">
+                                    View Details →
+                                </a>
+
+                                <% if (order.status === 'Placed') { %>
+
+                                    <form action="/orders/cancel/<%= order._id %>"
+                                          method="POST"
+                                          onsubmit="return confirm('Are you sure you want to cancel this order?');">
+
+                                        <button type="submit" class="cancel-btn">
+                                            Cancel Order
+                                        </button>
+
+                                    </form>
+
+                                <% } %>
+
+                            </div>
+
+                            <div class="total-info">
+                                Total Amount
+                                <strong>₹<%= order.totalAmount %></strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                <% }); %>
+
+            </div>
+
+        <% } %>
+
+    </main>
+
+</div>
+
+<footer class="footer">
+    © 2026 ShopEase. Thank you for shopping with us!
+</footer>
+
+</body>
+</html>

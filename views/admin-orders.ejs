@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Orders | ShopEase Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/script.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #172b4d;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: linear-gradient(180deg, #142b4d, #244b80);
+            color: white;
+            padding: 30px 18px;
+            flex-shrink: 0;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin: 0 0 40px;
+            font-size: 25px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #e5edfa;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin: 10px 0;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: white;
+            color: #173b68;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .topbar p {
+            color: #718096;
+            margin-top: 8px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(25, 50, 90, 0.07);
+            border-left: 5px solid #315b96;
+            max-width: 300px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card p {
+            color: #718096;
+            margin: 0 0 10px;
+        }
+
+        .stat-card h2 {
+            margin: 0;
+            font-size: 29px;
+        }
+
+        .orders-section {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(25, 50, 90, 0.06);
+            border: 1px solid #e8edf5;
+        }
+
+        .orders-section h2 {
+            margin-top: 0;
+            margin-bottom: 22px;
+        }
+
+        .order-card {
+            border: 1px solid #e3eaf4;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 22px;
+            background: #fff;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #e8edf5;
+            padding-bottom: 15px;
+        }
+
+        .order-header h3 {
+            margin: 0;
+        }
+
+        .order-date {
+            color: #718096;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .status-badge {
+            background: #e6f0ff;
+            color: #244f87;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .customer-details {
+            background: #f7f9fd;
+            padding: 17px;
+            border-radius: 9px;
+            margin: 18px 0;
+        }
+
+        .customer-details h4 {
+            margin: 0 0 12px;
+            color: #244f87;
+        }
+
+        .customer-details p {
+            margin: 7px 0;
+            color: #53657d;
+            font-size: 14px;
+        }
+
+        .products-heading {
+            margin: 18px 0 12px;
+        }
+
+        .product-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: #f7f9fd;
+            border-radius: 9px;
+            margin-bottom: 10px;
+        }
+
+        .product-row img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-info h4 {
+            margin: 0 0 7px;
+        }
+
+        .product-info p {
+            margin: 4px 0;
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .product-price {
+            font-weight: bold;
+            color: #244f87;
+            white-space: nowrap;
+        }
+
+        .order-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-top: 1px solid #e8edf5;
+            padding-top: 18px;
+            margin-top: 18px;
+        }
+
+        .total-amount {
+            font-size: 21px;
+            font-weight: bold;
+            color: #172b4d;
+        }
+
+        .status-form {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .status-form select {
+            padding: 11px;
+            border: 1px solid #dce4f0;
+            border-radius: 7px;
+            color: #244b80;
+            background: #fbfcff;
+        }
+
+        .update-btn {
+            background: #244f87;
+            color: white;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .update-btn:hover {
+            background: #142b4d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 45px 20px;
+            color: #718096;
+        }
+
+        @media(max-width: 700px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+
+            .orders-section {
+                padding: 15px;
+            }
+
+            .product-row {
+                flex-wrap: wrap;
+            }
+
+            .status-form {
+                width: 100%;
+            }
+
+            .status-form select,
+            .update-btn {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+
+        <h2>🛍️ ShopEase</h2>
+
+        <a href="/admin/dashboard">📊 Dashboard</a>
+        <a href="/admin/add-product">➕ Add Product</a>
+        <a href="/admin/orders" class="active">📦 Manage Orders</a>
+        <a href="/">🏠 Visit Store</a>
+        <a href="/admin/logout">🚪 Logout</a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h1>Manage Orders</h1>
+                <p>View customer orders and manage delivery status.</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <p>📦 Total Orders</p>
+            <h2><%= orders.length %></h2>
+        </div>
+
+        <div class="orders-section">
+
+            <h2>All Customer Orders</h2>
+
+            <% if (orders.length === 0) { %>
+
+                <div class="empty-state">
+                    <h2>No Orders Available!</h2>
+                    <p>Customer orders will appear here.</p>
+                </div>
+
+            <% } else { %>
+
+                <% orders.forEach((order, index) => { %>
+
+                    <div class="order-card">
+
+                        <div class="order-header">
+
+                            <div>
+                                <h3>Order #<%= index + 1 %></h3>
+
+                                <div class="order-date">
+                                    📅
+                                    <%= order.createdAt
+                                        ? order.createdAt.toLocaleDateString()
+                                        : order.orderDate.toLocaleDateString() %>
+                                </div>
+                            </div>
+
+                            <span class="status-badge">
+                                <%= order.status || 'Placed' %>
+                            </span>
+
+                        </div>
+
+                        <div class="customer-details">
+
+                            <h4>👤 Customer Information</h4>
+
+                            <p><strong>Name:</strong> <%= order.customerName || 'N/A' %></p>
+                            <p><strong>Email:</strong> <%= order.email || 'N/A' %></p>
+                            <p><strong>Phone:</strong> <%= order.phone || 'N/A' %></p>
+                            <p>
+                                <strong>Address:</strong>
+                                <%= order.address || 'N/A' %>,
+                                <%= order.city || '' %>,
+                                <%= order.state || '' %> -
+                                <%= order.pincode || '' %>
+                            </p>
+
+                        </div>
+
+                        <h4 class="products-heading">🛍️ Ordered Products</h4>
+
+                        <% (order.products || []).forEach(item => { %>
+
+                            <div class="product-row">
+
+                                <% if (item.image) { %>
+                                    <img src="<%= item.image %>" alt="<%= item.name %>">
+                                <% } else { %>
+                                    <div>🛍️</div>
+                                <% } %>
+
+                                <div class="product-info">
+                                    <h4><%= item.name %></h4>
+                                    <p>Price: ₹<%= item.price %></p>
+                                    <p>Quantity: <%= item.quantity %></p>
+                                </div>
+
+                                <div class="product-price">
+                                    ₹<%= item.price * item.quantity %>
+                                </div>
+
+                            </div>
+
+                        <% }); %>
+
+                        <div class="order-bottom">
+
+                            <div class="total-amount">
+                                Total: ₹<%= order.totalAmount || 0 %>
+                            </div>
+
+                            <form
+                                action="/admin/update-order-status/<%= order._id %>"
+                                method="POST"
+                                class="status-form">
+
+                                <select name="status" required>
+                                    <% ['Placed', 'Shipped', 'Delivered', 'Cancelled'].forEach(status => { %>
+                                        <option value="<%= status %>"
+                                            <%= (order.status || 'Placed') === status ? 'selected' : '' %>>
+                                            <%= status %>
+                                        </option>
+                                    <% }); %>
+                                </select>
+
+                                <button type="submit" class="update-btn">
+                                    Update Status
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                <% }); %>
+
+            <% } %>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

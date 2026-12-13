@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopEase - Smart Shopping</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body class="modern-home">
+
+<header class="modern-header">
+    <a href="/" class="brand-logo">🛍️ Shop<span>Ease</span></a>
+
+    <nav class="modern-nav">
+        <a href="/">Home</a>
+        <a href="#products">Products</a>
+        <a href="/cart">Cart 🛒</a>
+        <a href="/auth/login">Login</a>
+        <a href="/auth/register">Register</a>
+        <a href="/orders/my-orders">My Orders</a>
+        <a href="/admin/login" class="admin-link">Admin</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="modern-hero">
+    <div class="hero-content">
+        <span class="hero-tag">✨ YOUR SMART SHOPPING DESTINATION</span>
+
+        <h1>Discover Your<br>
+            <span>Perfect Style.</span>
+        </h1>
+
+        <p>Find amazing products, explore new trends and enjoy
+           shopping at the best prices.</p>
+
+        <a href="#products" class="hero-btn">Explore Products →</a>
+    </div>
+
+    <div class="hero-decoration">
+        <div class="hero-circle">🛍️</div>
+        <div class="floating-tag">🔥 Best Deals</div>
+        <div class="floating-tag second-tag">⭐ Top Quality</div>
+    </div>
+</section>
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+    <h2>What are you looking for?</h2>
+    <p>Search your favourite products here</p>
+
+    <form action="/" method="GET" class="search-box">
+        <span>🔍</span>
+        <input type="text" name="search"
+               value="<%= search %>"
+               placeholder="Search headphones, shoes, watches..."
+               autocomplete="off">
+        <button type="submit">Search</button>
+    </form>
+</section>
+
+<!-- CATEGORY SECTION -->
+<section class="category-section">
+    <h2>Explore Categories</h2>
+
+    <div class="category-list">
+        <a href="/?search=Electronics" class="category-item">
+            <span>🎧</span>
+            <p>Electronics</p>
+        </a>
+
+        <a href="/?search=Fashion" class="category-item">
+            <span>👕</span>
+            <p>Fashion</p>
+        </a>
+
+        <a href="/?search=Shoes" class="category-item">
+            <span>👟</span>
+            <p>Shoes</p>
+        </a>
+
+        <a href="/?search=Accessories" class="category-item">
+            <span>⌚</span>
+            <p>Accessories</p>
+        </a>
+    </div>
+</section>
+
+<!-- RECOMMENDED SECTION -->
+<% if (recommended.length > 0 && !search) { %>
+<section class="product-section">
+    <div class="section-heading">
+        <div>
+            <span class="small-label">SMART SUGGESTIONS</span>
+            <h2>Recommended For You 💙</h2>
+            <p>Products related to your shopping interests</p>
+        </div>
+    </div>
+
+    <div class="modern-product-grid">
+        <% recommended.forEach(product => { %>
+        <div class="modern-product-card">
+            <div class="product-image-wrap">
+                <img src="<%= product.image %>" alt="<%= product.name %>">
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">
+                    <%= product.category || 'General' %>
+                </span>
+                <h3><%= product.name %></h3>
+                <p class="product-price">₹<%= product.price %></p>
+
+                <a href="/product/<%= product._id %>"
+                   class="product-btn">View Product →</a>
+            </div>
+        </div>
+        <% }); %>
+    </div>
+</section>
+<% } %>
+
+<!-- TODAY'S PICKS -->
+ <% if (!search) { %>
+<section class="product-section today-section">
+    <div class="section-heading">
+        <div>
+            <span class="small-label">FRESH FINDS</span>
+            <h2>Today's Top Picks 🔥</h2>
+            <p>Explore our latest available products</p>
+        </div>
+    </div>
+
+    <div class="modern-product-grid">
+        <% todayPicks.forEach(product => { %>
+        <div class="modern-product-card">
+            <div class="product-image-wrap">
+                <img src="<%= product.image %>" alt="<%= product.name %>">
+                <span class="today-badge">Today's Pick</span>
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">
+                    <%= product.category || 'General' %>
+                </span>
+                <h3><%= product.name %></h3>
+                <p class="product-price">₹<%= product.price %></p>
+
+                <a href="/product/<%= product._id %>"
+                   class="product-btn">View Product →</a>
+            </div>
+        </div>
+        <% }); %>
+    </div>
+</section>
+<% } %>
+
+<!-- ALL PRODUCTS -->
+<section class="product-section" id="products">
+    <div class="section-heading">
+        <div>
+            <span class="small-label">OUR COLLECTION</span>
+            <h2><%= search ? 'Search Results' : 'Explore All Products' %></h2>
+            <p>
+                <%= search ? 'Results for: ' + search : 'Find something you will love' %>
+            </p>
+        </div>
+    </div>
+
+    <% if (products.length === 0) { %>
+        <div class="no-products">
+            <h2>😕 No Products Found</h2>
+            <p>Try searching with another product name or category.</p>
+            <a href="/" class="product-btn">Show All Products</a>
+        </div>
+    <% } else { %>
+
+    <div class="modern-product-grid">
+        <% products.forEach(product => { %>
+        <div class="modern-product-card">
+            <div class="product-image-wrap">
+                <img src="<%= product.image %>" alt="<%= product.name %>">
+            </div>
+
+            <div class="product-info">
+                <span class="product-category">
+                    <%= product.category || 'General' %>
+                </span>
+
+                <h3><%= product.name %></h3>
+                <p class="product-price">₹<%= product.price %></p>
+
+                <a href="/product/<%= product._id %>"
+                   class="product-btn">View Details →</a>
+
+                <form action="/cart/add/<%= product._id %>" method="POST">
+                    <button type="submit" class="cart-btn">
+                        + Add to Cart
+                    </button>
+                </form>
+            </div>
+        </div>
+        <% }); %>
+    </div>
+
+    <% } %>
+</section>
+
+<footer class="modern-footer">
+    <h2>🛍️ ShopEase</h2>
+    <p>Smart Shopping. Better Choices. Happy Customers.</p>
+    <p>© 2026 ShopEase. All Rights Reserved.</p>
+</footer>
+<script src="/js/script.js"></script>
+</body>
+</html>
